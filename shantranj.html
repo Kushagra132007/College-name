@@ -1,22 +1,128 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>chess board using frameset in html</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess Board</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(8, 60px);
+      grid-template-rows: repeat(8, 60px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      border: 4px solid #333;
+    }
+
+    .square {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .square.light {
+      background: #f0d9b5;
+    }
+
+    .square.dark {
+      background: #b58863;
+    }
+
+    .label-row,
+    .label-col {
+      font-size: 12px;
+      color: #333;
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .board-wrapper {
+      position: relative;
+      width: fit-content;
+    }
+
+    .label-row {
+      left: -24px;
+      top: 0;
+      display: grid;
+      grid-template-rows: repeat(8, 60px);
+      row-gap: 0;
+    }
+
+    .label-col {
+      top: 488px;
+      left: 0;
+      display: grid;
+      grid-template-columns: repeat(8, 60px);
+      column-gap: 0;
+    }
+
+    .label-row span,
+    .label-col span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 60px;
+    }
+
+    .label-col span {
+      width: 60px;
+      height: 24px;
+    }
+  </style>
 </head>
-<frameset COlS="12.5%,12.5%,12.5%,12.5%,12.5%,12.5%,12.5%,12.5%">
-<frameset ROWS="12.5%,12.5%,12.5%,12.5%,12.5%,12.5%,12.5%,12.5%">
-<frames src="">
-<frames src="">
-<frames src="">
-<frames src="">
-<frames src="">
-<frames src="">
-<frames src="">
-<frames src="">
-<frames src="">
-<frames src="">
-</frameset>
+<body>
+  <div class="board-wrapper">
+    <div class="label-row">
+      <span>8</span>
+      <span>7</span>
+      <span>6</span>
+      <span>5</span>
+      <span>4</span>
+      <span>3</span>
+      <span>2</span>
+      <span>1</span>
+    </div>
+    <div class="board" id="chessboard"></div>
+    <div class="label-col">
+      <span>a</span>
+      <span>b</span>
+      <span>c</span>
+      <span>d</span>
+      <span>e</span>
+      <span>f</span>
+      <span>g</span>
+      <span>h</span>
+    </div>
+  </div>
 
+  <script>
+    const board = document.getElementById('chessboard');
+    const rows = 8;
+    const cols = 8;
 
-</frameset>
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        const square = document.createElement('div');
+        square.className = 'square ' + ((row + col) % 2 === 0 ? 'light' : 'dark');
+        square.textContent = '';
+        board.appendChild(square);
+      }
+    }
+  </script>
 </body>
 </html>
